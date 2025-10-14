@@ -1,0 +1,277 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.main-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+#crear-pedido {
+    flex: 1; 
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#listar-pedidos {
+    flex: 2;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+
+/* Estilos para las tarjetas de pedido que creamos en app.js */
+.order-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #fafafa;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.order-header h3 {
+    margin: 0;
+}
+
+.order-footer {
+    text-align: right;
+    font-weight: bold;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Estilos para la lista de productos */
+.product-item {
+    margin-bottom: 10px;
+}
+
+/* Estilos para el estado del pedido */
+.order-status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+/* --- Colores dinámicos para cada estado --- */
+.status-pendiente {
+    color: #856404;
+    background-color: #fff3cd;
+    border: 1px solid #ffeeba;
+}
+
+.status-completado {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+}
+
+.status-cancelado {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+}
+
+
+.client-list-container {
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.client-list-container h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.client-list {
+    list-style-type: none;
+    padding: 0;
+    max-height: 200px; /* Altura máxima con scroll */
+    overflow-y: auto; /* Añadir scroll si la lista es muy larga */
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.client-list li {
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.client-list li:last-child {
+    border-bottom: none;
+}
+
+.client-list li span {
+    color: #666;
+    font-size: 0.9em;
+}
+
+
+.edit-form {
+    background-color: #f0f8ff;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.edit-form input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Clase para ocultar elementos */
+.hidden {
+    display: none;
+}
+
+/* --- Estilos para la sección de gestión de productos --- */
+#manage-products {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px; /* Espacio antes de las columnas */
+}
+
+#productForm {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+#productForm input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    flex-grow: 1; /* Para que los inputs crezcan */
+}
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.product-table th, .product-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.product-table th {
+    background-color: #f2f2f2;
+}
+
+.product-table .product-actions {
+    text-align: center;
+}
+
+
+/* ... (código existente) ... */
+
+.product-table .product-actions {
+    text-align: center;
+    white-space: nowrap; /* Evita que los botones se partan en dos líneas */
+}
+
+.product-table .product-actions span {
+    margin-right: 8px;
+    font-style: italic;
+    color: #666;
+}
+
+/* Estilo para la fila en estado de confirmación de borrado */
+tr.confirming-delete {
+    background-color: #fffbe6 !important; /* Un amarillo pálido para llamar la atención */
+}
+
+/* Estilos para los nuevos botones de confirmación */
+.confirm-delete-btn {
+    color: #28a745; /* Verde */
+}
+
+.cancel-delete-btn {
+    color: #dc3545; /* Rojo */
+}
+
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* ... */
+}
+
+.order-status-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.order-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.order-actions .status-select {
+    padding: 4px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.mensaje {
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    transition: opacity 0.3s ease-in-out;
+    /* Importante: Por defecto, no tiene color de fondo ni texto */
+    background-color: transparent;
+    color: inherit;
+}
+
+/* Estilo para mensajes de error (rojo) */
+.mensaje-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Estilo para mensajes de éxito (verde) */
+.mensaje-exito {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}

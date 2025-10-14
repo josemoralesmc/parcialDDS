@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Ecommerce</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Gaming Cba</h1>
+    </header>
+    <main>
+        <section id="manage-products">
+            <h2>Gestionar Productos</h2>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <input type="text" id="productName" placeholder="Nombre del Producto" required>
+                <input type="number" id="productPrice" placeholder="Precio" step="0.01" min="0" required>
+                <input type="number" id="productStock" placeholder="Stock" min="0" required>
+                <button type="submit">Guardar Producto</button>
+                <button type="button" id="cancelProductEditBtn" class="hidden">Cancelar</button>
+            </form>
+            <div id="manageableProductList">
+                <p>Cargando productos...</p>
+            </div>
+        </section>
+        <div class="main-container">
+
+            <section id="crear-pedido">
+                <h2>Crear Nuevo Pedido</h2>
+                <form id="createOrderForm">
+                    <div class="form-group">
+                        <label for="clienteId">Cliente:</label>
+                        <input type="number" id="clienteId" placeholder="ID del Cliente" required>
+                    </div>
+                    
+                    <h3>Selecciona Productos:</h3>
+                    <div id="productList">
+                        <p>Cargando productos...</p>
+                </div>
+                <button type="submit">Crear Pedido</button>
+            </form>
+            <div id="mensaje" class="mensaje"></div>
+
+            <div class="client-list-container">
+                <h4>Clientes Disponibles</h4>
+                <form id="editClientForm" class="edit-form hidden">
+                    <input type="hidden" id="editClientId">
+                    <input type="text" id="editClientName" placeholder="Nombre" required>
+                    <input type="email" id="editClientEmail" placeholder="Email" required>
+                    <button type="submit">Guardar</button>
+                    <button type="button" id="cancelEditBtn">Cancelar</button>
+                </form>
+                <div id="clientList">
+                    <p>Cargando clientes...</p>
+                </div>
+            </div>
+        </section>
+        <section id="listar-pedidos">
+            <h2>Historial de Pedidos</h2>
+            <div id="orderList">
+                <p>Cargando pedidos...</p>
+            </div>
+        </section>
+    </div>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script> 
+    <script src="js/app.js"></script>
+</body>
+</html>
