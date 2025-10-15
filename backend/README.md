@@ -38,15 +38,15 @@ npm start
 
 ## TODO
 
-- [ ] Configurar Sequelize con SQLite
-- [ ] Implementar modelos con validaciones
-- [ ] Definir asociaciones entre entidades
-- [ ] Crear rutas CRUD para clientes
-- [ ] Crear rutas CRUD para productos
-- [ ] Crear rutas CRUD para pedidos
-- [ ] Implementar operación transaccional
-- [ ] Agregar middleware de CORS
-- [ ] Manejo de errores
+- [X] Configurar Sequelize con SQLite
+- [X] Implementar modelos con validaciones
+- [X] Definir asociaciones entre entidades
+- [X] Crear rutas CRUD para clientes
+- [X] Crear rutas CRUD para productos
+- [X] Crear rutas CRUD para pedidos
+- [X] Implementar operación transaccional
+- [X] Agregar middleware de CORS
+- [X] Manejo de errores
 
 ## Notas
 

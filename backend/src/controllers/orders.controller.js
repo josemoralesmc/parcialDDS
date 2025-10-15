@@ -3,6 +3,8 @@ const orderService = require('../services/orders.service');
 const createOrder = async (req, res) => {
     try {
         const { clienteId, items } = req.body;
+        console.log(clienteId, items);
+        
         if (!clienteId || !items || !Array.isArray(items) || items.length === 0) {
             return res.status(400).json({ error: true, message: 'Datos del pedido inválidos.' });
         }
@@ -15,7 +17,11 @@ const createOrder = async (req, res) => {
 
 const getAllOrders = async (req, res) => {
     try {
-        const orders = await orderService.getAllOrders();
+        const {cliente, desde, hasta} = req.query;
+        if ( !desde || !hasta) {
+            return res.status(400).json({ error: true, message: 'Las fechas de busqueda son obligatorias.' });
+        }
+        const orders = await orderService.getAllOrders({cliente, desde, hasta});
         console.log(orders);
         
         res.status(200).json({ error: false, data: orders });

@@ -21,16 +21,16 @@ const seedDatabase = async () => {
     console.log('Productos creados.');
 
     const barrios = await Barrio.bulkCreate([
-        { nombre: 'Centro' },
-        { nombre: 'Nueva Córdoba' },
-        { nombre: 'Alberdi' }
+        { nombre: 'Centro', id: 1 },
+        { nombre: 'Nueva Córdoba', id: 2 },
+        { nombre: 'Alberdi', id: 3 }
       ]);
 
     console.log('Barrios creados:', barrios.map(b => b.toJSON()));
 
     const clientes = await Cliente.bulkCreate([
-        { nombre: 'Juan Perez', email: 'juan.perez@example.com', barrio: barrios[0].id },
-        { nombre: 'Ana Gomez', email: 'ana.gomez@example.com', barrio: barrios[1].id },
+        { nombre: 'Juan Perez', email: 'juan.perez@example.com', barrioId: barrios[0].id },
+        { nombre: 'Ana Gomez', email: 'ana.gomez@example.com', barrioId: barrios[1].id },
       ]);
       console.log('Clientes creados.');
 

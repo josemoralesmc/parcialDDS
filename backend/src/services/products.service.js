@@ -9,6 +9,8 @@ const getProductById = async (id) => {
 };
 
 const createProduct = async (productData) => {
+    console.log(productData);
+    
     return await Producto.create(productData);
 };
 

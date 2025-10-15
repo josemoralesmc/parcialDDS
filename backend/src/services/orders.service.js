@@ -1,4 +1,5 @@
 const sequelize = require('../config/db');
+const { Op } = require('sequelize');
 const { Pedido, PedidoItem, Producto, Cliente } = require('../models');
 
 const createOrder = async (orderData) => {
@@ -47,19 +48,33 @@ const createOrder = async (orderData) => {
         return await Pedido.findByPk(pedido.id, { include: ['items'] });
 
     } catch (error) {
-        // Si algo falla, deshacer todos los cambios
+        console.log(error);
+        
         await t.rollback();
-        throw error; // Propagar el error al controlador
+        throw error; 
     }
 };
 
-const getAllOrders = async () => {
+const getAllOrders = async (filters) => {
+    const { cliente, desde, hasta } = filters;
+    const whereConditions = { delete: false };
+    if (cliente) {
+        console.log(cliente);
+        
+        whereConditions.clienteId = parseInt(cliente, 10);
+    }
+    if (desde && hasta) {
+        whereConditions.fecha = {
+            [Op.between]: [new Date(desde), new Date(hasta)]
+        };
+    }
     return await Pedido.findAll({
         include: [
             { model: Cliente }, 
             { model: PedidoItem, as: 'items', include: [Producto] }
         ],
-        where: { delete: false }
+        where: whereConditions,
+        order: [['fecha', 'DESC']]
     });
 };
 

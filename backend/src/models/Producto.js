@@ -18,12 +18,11 @@ Producto.init({
         allowNull: false,
     },
     precio: {
-        // Usar DECIMAL para dinero para evitar errores de precisión
         type: DataTypes.DECIMAL(10, 2),
         allowNull: false,
         validate: {
             isDecimal: true,
-            min: 0, // El precio no puede ser negativo
+            min: 0
         },
     },
     stock: {
@@ -31,20 +30,19 @@ Producto.init({
         allowNull: false,
         validate: {
             isInt: true,
-            min: 0, // El stock no puede ser negativo
+            min: 0
         },
     },
     estado: {
         type: DataTypes.STRING,
-        allowNull: false,
+        allowNull: true,
         defaultValue: 'activo',
     },
 }, {
     sequelize,
     modelName: 'Producto',
     tableName: 'productos',
-    timestamps: true, // Recomendado añadir timestamps para consistencia
+    timestamps: false,
 });
 
-// Exportar el modelo
 module.exports = Producto;

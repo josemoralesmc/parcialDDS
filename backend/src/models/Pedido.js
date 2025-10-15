@@ -1,13 +1,9 @@
 const { Model, DataTypes } = require('sequelize');
 const sequelize = require('../config/db');
-const { DateTime } = require('luxon');
 
 class Pedido extends Model {
-  // 1. Añadir el método estático para las asociaciones
   static associate(models) {
-    // Un pedido pertenece a un cliente
     this.belongsTo(models.Cliente, { foreignKey: 'clienteId' });
-    // Un pedido tiene muchos items
     this.hasMany(models.PedidoItem, { as: 'items', foreignKey: 'pedidoId' });
   }
 }
@@ -31,13 +27,23 @@ Pedido.init({
     allowNull: false,
   },
   total: {
-    // 2. Usar DECIMAL para consistencia
     type: DataTypes.DECIMAL(10, 2),
     allowNull: false,
   },
-  fecha: {
+    fecha: {
     type: DataTypes.DATE,
-    defaultValue: DataTypes.NOW
+    defaultValue: DataTypes.NOW,
+    get() {
+      const rawValue = this.getDataValue('fecha');
+      if (!rawValue) return null;
+      
+      const date = new Date(rawValue);
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      
+      return `${year}-${month}-${day}`;
+    }
   },
   delete: {
     type: DataTypes.BOOLEAN,

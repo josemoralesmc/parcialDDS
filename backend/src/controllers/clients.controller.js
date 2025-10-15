@@ -2,11 +2,13 @@ const clientService = require('../services/clients.service');
 
 const createClient = async (req, res) => {
     try {
-        const { nombre, email } = req.body;
+        const { nombre, email, barrioId } = req.body;
         if (!nombre || !email) {
             return res.status(400).json({ error: true, message: 'Nombre y email son obligatorios' });
         }
-        const newClient = await clientService.createClient({ nombre, email });
+        console.log(nombre, email);
+        
+        const newClient = await clientService.createClient({ nombre, email, barrioId });
         return res.status(201).json({ error: false, data: newClient, message: 'Cliente creado exitosamente' });
     } catch (error) {
         console.error("Error en createClient controller:", error);

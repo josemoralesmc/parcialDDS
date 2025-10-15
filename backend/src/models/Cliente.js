@@ -4,6 +4,10 @@ const sequelize = require('../config/db');
 class Cliente extends Model {
   static associate(models) {
     this.hasMany(models.Pedido, { foreignKey: 'clienteId' });
+    this.belongsTo(models.Barrio, {
+      foreignKey: 'barrioId',
+      as: 'barrio' 
+    });
   }
 }
 
@@ -13,9 +17,9 @@ Cliente.init({
     autoIncrement: true,
     primaryKey: true,
   },
-  barrio: {
+  barrioId: { 
     type: DataTypes.INTEGER,
-    allowNull: false,
+    allowNull: true,
     references: {
       model: 'barrios',
       key: 'id',
@@ -40,7 +44,7 @@ Cliente.init({
   sequelize,
   modelName: 'Cliente',
   tableName: 'clientes',
-  timestamps: true
+  timestamps: false,
 });
 
 module.exports = Cliente;
