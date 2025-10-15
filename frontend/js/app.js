@@ -1,15 +1,21 @@
 document.addEventListener('DOMContentLoaded', () => {
     loadProducts();
-    loadOrders();
     loadClients();
+    loadBarrios();
+    loadClientsForOrders(); // Nueva función para cargar clientes en el select
     document.getElementById('createOrderForm').addEventListener('submit', handleCreateOrder);
     document.getElementById('clientList').addEventListener('click', handleClientActions);
     document.getElementById('editClientForm').addEventListener('submit', handleUpdateClient);
-    document.getElementById('cancelEditBtn').addEventListener('click', UI.cancelEdit); // Llamada a UI
+    document.getElementById('cancelEditBtn').addEventListener('click', UI.cancelEdit);
     document.getElementById('productForm').addEventListener('submit', handleSaveProduct);
-    document.getElementById('cancelProductEditBtn').addEventListener('click', UI.resetProductForm); // Llamada a UI
+    document.getElementById('cancelProductEditBtn').addEventListener('click', UI.resetProductForm);
     document.getElementById('manageableProductList').addEventListener('click', handleProductActions);
     document.getElementById('orderList').addEventListener('click', handleOrderActions);
+    document.getElementById('createClientForm').addEventListener('submit', handleCreateClient);
+    document.getElementById('filterOrdersForm').addEventListener('submit', handleFilterOrders);
+    
+    setDefaultDates();
+    loadOrdersWithCurrentMonth();
 });
 
 async function loadProducts() {
@@ -22,12 +28,43 @@ async function loadProducts() {
     }
 }
 
-async function loadOrders() {
+function setDefaultDates() {
+    const today = new Date();
+    const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    const lastDayOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+    
+    const formatDate = (date) => {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    };
+    
+    document.getElementById('filterDesde').value = formatDate(firstDayOfMonth);
+    document.getElementById('filterHasta').value = formatDate(lastDayOfMonth);
+}
+
+async function loadOrdersWithCurrentMonth() {
+    const desde = document.getElementById('filterDesde').value;
+    const hasta = document.getElementById('filterHasta').value;
+    
+    if (desde && hasta) {
+        await loadOrders({ desde, hasta });
+    }
+}
+
+async function loadOrders(filters = null) {
     try {
-        const orders = await fetchOrders();
+        if (!filters || !filters.desde || !filters.hasta) {
+            document.getElementById('orderList').innerHTML = '<p>Selecciona un rango de fechas para ver los pedidos</p>';
+            return;
+        }
+        
+        const orders = await fetchOrders(filters);
         UI.renderOrders(orders);
     } catch (error) {
-        console.error('Error al cargar los pedidos:', error);
+        console.error('Error al cargar pedidos:', error);
+        UI.showMessage('No se pudieron cargar los pedidos.');
     }
 }
 
@@ -40,6 +77,35 @@ async function loadClients() {
     }
 }
 
+async function loadBarrios() {
+    try {
+        const barrios = await fetchBarrios();
+        UI.renderBarriosSelect(barrios);
+    } catch (error) {
+        console.error('Error al cargar barrios:', error);
+    }
+}
+
+// Agregar esta nueva función después de loadBarrios()
+async function loadClientsForOrders() {
+    try {
+        const clients = await fetchClients();
+        const selectElement = document.getElementById('clienteId');
+        
+        // Limpiar opciones existentes
+        selectElement.innerHTML = '<option value="">Seleccione un cliente</option>';
+        
+        // Agregar cada cliente como opción
+        clients.forEach(client => {
+            const option = document.createElement('option');
+            option.value = client.id;
+            option.textContent = `${client.nombre} - ${client.email}`;
+            selectElement.appendChild(option);
+        });
+    } catch (error) {
+        console.error('Error al cargar clientes para pedidos:', error);
+    }
+}
 
 async function handleSaveProduct(event) {
     event.preventDefault();
@@ -66,7 +132,7 @@ async function handleCreateOrder(event) {
     event.preventDefault();
     const clienteId = document.getElementById('clienteId').value;
     if (!clienteId) {
-        UI.showMessage('Por favor, ingresa un ID de cliente.');
+        UI.showMessage('Por favor, selecciona un cliente.');
         return;
     }
     const items = [];
@@ -111,8 +177,25 @@ async function handleUpdateClient(event) {
     }
 }
 
-// --- Manejadores de Acciones en Listas (Lógica Mixta) ---
-// Estos se quedan en app.js porque coordinan la UI y la API
+async function handleCreateClient(event) {
+    event.preventDefault();
+    const clientData = {
+        nombre: document.getElementById('newClientName').value,
+        email: document.getElementById('newClientEmail').value,
+        barrioId: document.getElementById('newClientBarrio').value || null
+    };
+    
+    try {
+        await createClient(clientData);
+        document.getElementById('createClientForm').reset();
+        loadClients();
+        loadClientsForOrders(); // Recargar también el select de pedidos
+        UI.showMessage('Cliente creado exitosamente', 'success');
+    } catch (error) {
+        console.error('Error al crear cliente:', error);
+        UI.showMessage('No se pudo crear el cliente.');
+    }
+}
 
 async function handleProductActions(event) {
     const target = event.target;
@@ -250,4 +333,30 @@ async function handleOrderActions(event) {
             <button class="icon-btn delete-order-btn" title="Eliminar Pedido">❌</button>
         `;
     }
+}
+
+async function handleFilterOrders(event) {
+    event.preventDefault();
+    
+    const desde = document.getElementById('filterDesde').value;
+    const hasta = document.getElementById('filterHasta').value;
+    const cliente = document.getElementById('filterCliente').value;
+    
+    if (!desde || !hasta) {
+        UI.showMessage('Las fechas desde y hasta son obligatorias.');
+        return;
+    }
+    
+    if (new Date(desde) > new Date(hasta)) {
+        UI.showMessage('La fecha "desde" no puede ser mayor que la fecha "hasta".');
+        return;
+    }
+    
+    const filters = {
+        desde,
+        hasta,
+        ...(cliente && { cliente })
+    };
+    
+    await loadOrders(filters);
 }

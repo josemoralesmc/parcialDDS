@@ -152,5 +152,21 @@ const UI = {
 
     cancelEdit() {
         document.getElementById('editClientForm').classList.add('hidden');
-    }
+    },
+
+    renderBarriosSelect(barrios) {
+        const select = document.getElementById('newClientBarrio');
+        select.innerHTML = '<option value="">Sin Barrio</option>';
+        
+        if (!barrios || barrios.length === 0) {
+            return;
+        }
+        
+        barrios.forEach(barrio => {
+            const option = document.createElement('option');
+            option.value = barrio.id;
+            option.textContent = barrio.nombre;
+            select.appendChild(option);
+        });
+    },
 };

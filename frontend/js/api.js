@@ -14,26 +14,22 @@ async function fetchClients() {
     }
 }
 
-async function fetchClientById(id) {
-    const response = await fetch(`${API_URL}/clientes/${id}`);
-    if (!response.ok) {
-        throw new Error('Error fetching client');
-    }
-    return await response.json();
+async function fetchBarrios() {
+    const response = await fetch(`${API_URL}/barrios`);
+    if (!response.ok) throw new Error('Error al obtener barrios');
+    const result = await response.json();
+    return result.data;
 }
 
 async function createClient(clientData) {
     const response = await fetch(`${API_URL}/clientes`, {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(clientData),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(clientData)
     });
-    if (!response.ok) {
-        throw new Error('Error creating client');
-    }
-    return await response.json();
+    if (!response.ok) throw new Error('Error al crear cliente');
+    const result = await response.json();
+    return result.data;
 }
 
 async function updateClient(id, clientData) {
@@ -65,14 +61,6 @@ async function fetchProducts() {
     return data.data;
 }
 
-async function fetchProductById(id) {
-    const response = await fetch(`${API_URL}/productos/${id}`);
-    if (!response.ok) {
-        throw new Error('Error fetching product');
-    }
-    return await response.json();
-}
-
 async function createProduct(productData) {
     const response = await fetch(`${API_URL}/productos`, {
         method: 'POST',
@@ -102,21 +90,23 @@ async function deleteProduct(id) {
     if (response.status !== 204) throw new Error('Error al eliminar el producto.');
 }
 
-async function fetchOrders() {
-    const response = await fetch(`${API_URL}/pedidos`);
-    if (!response.ok) {
-        throw new Error('Error fetching orders');
-    }
-    const data = await response.json();
-    return data.data;
-}
-
-async function fetchOrderById(id) {
-    const response = await fetch(`${API_URL}/pedidos/${id}`);
-    if (!response.ok) {
-        throw new Error('Error fetching order');
-    }
-    return await response.json();
+async function fetchOrders(filters = {}) {
+    const { cliente, desde, hasta } = filters;
+    
+    const params = new URLSearchParams();
+    if (cliente) params.append('cliente', cliente);
+    console.log(cliente);
+    
+    if (desde) params.append('desde', desde);
+    if (hasta) params.append('hasta', hasta);
+    
+    const queryString = params.toString();
+    const url = queryString ? `${API_URL}/pedidos?${queryString}` : `${API_URL}/pedidos`;
+    
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Error al obtener pedidos');
+    const result = await response.json();
+    return result.data;
 }
 
 async function createOrder(orderData) {
@@ -129,20 +119,6 @@ async function createOrder(orderData) {
     });
     if (!response.ok) {
         throw new Error('Error creating order');
-    }
-    return await response.json();
-}
-
-async function updateOrder(id, orderData) {
-    const response = await fetch(`${API_URL}/pedidos/${id}`, {
-        method: 'PUT',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(orderData),
-    });
-    if (!response.ok) {
-        throw new Error('Error updating order');
     }
     return await response.json();
 }

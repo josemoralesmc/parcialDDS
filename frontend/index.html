@@ -26,13 +26,13 @@
             </div>
         </section>
         <div class="main-container">
-
             <section id="crear-pedido">
                 <h2>Crear Nuevo Pedido</h2>
                 <form id="createOrderForm">
                     <div class="form-group">
-                        <label for="clienteId">Cliente:</label>
-                        <input type="number" id="clienteId" placeholder="ID del Cliente" required>
+                       <select id="clienteId" required>
+                         <option value="">Seleccione un cliente</option>
+                        </select>   
                     </div>
                     
                     <h3>Selecciona Productos:</h3>
@@ -42,7 +42,15 @@
                 <button type="submit">Crear Pedido</button>
             </form>
             <div id="mensaje" class="mensaje"></div>
-
+            <h2>Gestionar Clientes</h2>
+            <form id="createClientForm">
+                <input type="text" id="newClientName" placeholder="Nombre del Cliente" required>
+                <input type="email" id="newClientEmail" placeholder="Email" required>
+                <select id="newClientBarrio">
+                    <option value="">Sin Barrio</option>
+                </select>
+                <button type="submit">Crear Cliente</button>
+            </form>
             <div class="client-list-container">
                 <h4>Clientes Disponibles</h4>
                 <form id="editClientForm" class="edit-form hidden">
@@ -59,8 +67,23 @@
         </section>
         <section id="listar-pedidos">
             <h2>Historial de Pedidos</h2>
+            <form id="filterOrdersForm" class="filter-form">
+                <div class="form-group">
+                    <label for="filterDesde">Desde:</label>
+                    <input type="date" id="filterDesde" required>
+                </div>
+                <div class="form-group">
+                    <label for="filterHasta">Hasta:</label>
+                    <input type="date" id="filterHasta" required>
+                </div>
+                <div class="form-group">
+                    <label for="filterCliente">Cliente (opcional):</label>
+                    <input type="number" id="filterCliente" placeholder="ID del Cliente">
+                </div>
+                <button type="submit">Buscar Pedidos</button>
+            </form>
             <div id="orderList">
-                <p>Cargando pedidos...</p>
+                <p>Selecciona un rango de fechas para ver los pedidos</p>
             </div>
         </section>
     </div>
